@@ -61,18 +61,19 @@ python load_test.py --users 100 --messages 5
 
 ## Client Commands
 
-| Command | Description |
-|---|---|
-| `/join <room>` | Join a chat room |
-| `/dm <user> <msg>` | Send a direct message |
-| `/history room <room>` | Fetch room history |
-| `/history dm <user>` | Fetch DM history |
-| `/online` | List online users |
-| `<message>` | Send to current room |
+| Command                | Description           |
+| ---------------------- | --------------------- |
+| `/join <room>`         | Join a chat room      |
+| `/dm <user> <msg>`     | Send a direct message |
+| `/history room <room>` | Fetch room history    |
+| `/history dm <user>`   | Fetch DM history      |
+| `/online`              | List online users     |
+| `<message>`            | Send to current room  |
 
 ## Message Flow
 
 ### Room Message (Pub/Sub)
+
 ```
 User A sends → Server → Redis PUBLISH room:general
                               │
@@ -83,6 +84,7 @@ User A sends → Server → Redis PUBLISH room:general
 ```
 
 ### Direct Message (with offline queue)
+
 ```
 User A → Server → Is User B online?
                    YES → deliver via WebSocket
@@ -107,12 +109,3 @@ chat-app/
 ```
 
 ---
-
-## Resume Bullet Points
-
-Use these for your resume:
-
-- Built a multi-user real-time messaging system using **WebSockets** and **asyncio**, supporting **100+ concurrent connections** with a pub/sub architecture via **Redis**
-- Implemented **JWT-based authentication**, offline message queuing (Redis Lists), and persistent chat history (SQLite)  
-- Containerized the full stack using **Docker Compose** (server + Redis), enabling one-command deployment
-- Validated horizontal scalability via a custom load test simulating 100 concurrent users sending messages simultaneously
